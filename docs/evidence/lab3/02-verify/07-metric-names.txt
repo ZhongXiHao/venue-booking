@@ -1,0 +1,21 @@
+﻿# captured: 2026-12-10 16:51:46 +08:00
+# metric availability in Prometheus
+kube_deployment_spec_replicas : OK
+kube_deployment_status_replicas_available : OK
+kube_statefulset_replicas : OK
+kube_statefulset_status_replicas_ready : OK
+kube_job_status_start_time : MISSING
+kube_job_status_active : MISSING
+kube_job_status_succeeded : MISSING
+kube_job_status_failed : MISSING
+kube_job_complete : MISSING
+kube_cronjob_status_last_schedule_time : MISSING
+kube_cronjob_next_schedule_time : OK
+kube_cronjob_status_active : OK
+kube_daemonset_status_desired_number_scheduled : OK
+kube_daemonset_status_number_ready : OK
+kube_pod_container_status_restarts_total : OK
+kube_pod_status_phase : OK
+kube_node_info : OK
+container_cpu_usage_seconds_total : OK
+container_memory_working_set_bytes : OK
