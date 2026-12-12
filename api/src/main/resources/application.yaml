@@ -18,13 +18,23 @@ management:
   endpoints:
     web:
       exposure:
-        # 只暴露健康检查，其余 Actuator 端点不对外
-        include: health
+        # 只暴露健康检查（探针用）和 Prometheus 指标（集群内抓取用）。前端 Nginx 不转发 /api/actuator
+        include: health,prometheus
   endpoint:
     health:
       # 提供 /api/actuator/health/liveness 和 /readiness，给 Kubernetes 探针用
       probes:
         enabled: true
+  metrics:
+    distribution:
+      # 输出 http_server_requests_seconds_bucket，用于 histogram_quantile 计算 P95
+      percentiles-histogram:
+        "[http.server.requests]": true
+      # 限定桶的范围，减少时间序列数量
+      minimum-expected-value:
+        "[http.server.requests]": 1ms
+      maximum-expected-value:
+        "[http.server.requests]": 30s
 
 mybatis:
   configuration:
