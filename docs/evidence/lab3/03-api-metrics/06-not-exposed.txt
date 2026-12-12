@@ -1,0 +1,5 @@
+# captured: 2026-12-12 21:24:21 +0800
+# 经前端 Nginx 访问（port-forward service/frontend）
+GET /api/actuator/prometheus -> 404
+GET /api/actuator/health -> 404
+GET /api/venues -> 200

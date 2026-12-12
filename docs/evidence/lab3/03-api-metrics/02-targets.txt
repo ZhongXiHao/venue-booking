@@ -1,0 +1,24 @@
+# captured: 2026-12-12 21:24:21 +0800
+# Prometheus /api/v1/targets?state=active（scrapePool | pod | scrapeUrl | health）
+serviceMonitor/monitoring/kps-grafana/0 | kps-grafana-5c47dc4d4c-64pgw | http://10.244.1.8:3000/metrics | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-apiserver/0 | - | https://192.168.58.2:8443/metrics | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-coredns/0 | coredns-559f6c778d-qpb9g | http://10.244.0.2:9153/metrics | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/0 | - | https://192.168.58.2:10250/metrics | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/0 | - | https://192.168.58.3:10250/metrics | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/0 | - | https://192.168.58.4:10250/metrics | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/1 | - | https://192.168.58.2:10250/metrics/cadvisor | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/1 | - | https://192.168.58.3:10250/metrics/cadvisor | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/1 | - | https://192.168.58.4:10250/metrics/cadvisor | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/2 | - | https://192.168.58.2:10250/metrics/probes | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/2 | - | https://192.168.58.3:10250/metrics/probes | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-kubelet/2 | - | https://192.168.58.4:10250/metrics/probes | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-operator/0 | kps-kube-prometheus-stack-operator-6699cd8b98-24nlb | https://10.244.1.6:10250/metrics | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-prometheus/0 | prometheus-kps-kube-prometheus-stack-prometheus-0 | http://10.244.2.5:9090/metrics | up
+serviceMonitor/monitoring/kps-kube-prometheus-stack-prometheus/1 | prometheus-kps-kube-prometheus-stack-prometheus-0 | http://10.244.2.5:8080/metrics | up
+serviceMonitor/monitoring/kps-kube-state-metrics/0 | kps-kube-state-metrics-7cc7cdc648-swccl | http://10.244.1.7:8080/metrics | up
+serviceMonitor/monitoring/kps-prometheus-node-exporter/0 | kps-prometheus-node-exporter-mrn2h | http://192.168.58.2:9100/metrics | up
+serviceMonitor/monitoring/kps-prometheus-node-exporter/0 | kps-prometheus-node-exporter-hsl9n | http://192.168.58.3:9100/metrics | up
+serviceMonitor/monitoring/kps-prometheus-node-exporter/0 | kps-prometheus-node-exporter-8pf67 | http://192.168.58.4:9100/metrics | up
+serviceMonitor/venue-booking/api/0 | api-9468fb9df-lsf5v | http://10.244.1.10:8080/api/actuator/prometheus | up
+serviceMonitor/venue-booking/api/0 | api-9468fb9df-2l4h5 | http://10.244.2.6:8080/api/actuator/prometheus | up
+total 21 up 21
