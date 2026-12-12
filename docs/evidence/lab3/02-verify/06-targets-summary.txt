@@ -1,0 +1,21 @@
+﻿# captured: 2026-12-10 16:51:46 +08:00
+# Prometheus active targets (job | instance | health)
+apiserver | 192.168.58.2:8443 | up
+coredns | 10.244.0.2:9153 | up
+kps-grafana | 10.244.1.6:3000 | up
+kps-kube-prometheus-stack-operator | 10.244.1.7:10250 | up
+kps-kube-prometheus-stack-prometheus | 10.244.1.9:9090 | up
+kps-kube-prometheus-stack-prometheus | 10.244.1.9:8080 | up
+kubelet | 192.168.58.2:10250 | up
+kubelet | 192.168.58.3:10250 | up
+kubelet | 192.168.58.4:10250 | up
+kubelet | 192.168.58.3:10250 | up
+kubelet | 192.168.58.2:10250 | up
+kubelet | 192.168.58.4:10250 | up
+kubelet | 192.168.58.4:10250 | up
+kubelet | 192.168.58.3:10250 | up
+kubelet | 192.168.58.2:10250 | up
+kube-state-metrics | 10.244.1.8:8080 | up
+node-exporter | 192.168.58.4:9100 | up
+node-exporter | 192.168.58.3:9100 | up
+node-exporter | 192.168.58.2:9100 | up

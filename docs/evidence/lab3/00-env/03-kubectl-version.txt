@@ -1,0 +1,5 @@
+# captured: 2026-12-10 14:19:11 +08:00
+PS> kubectl version
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+Server Version: v1.37.0

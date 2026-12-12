@@ -1,0 +1,23 @@
+# captured: 2026-12-10 14:19:15 +08:00
+PS> kubectl top nodes (may be unavailable without metrics-server)
+kubectl : error: Metrics API not available
+所在位置 行:8 字符: 94
++ ... ay be unavailable without metrics-server)'; kubectl top nodes; 'PS> d ...
++                                                 ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error: Metrics API not available:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PS> docker info (CPUs / MemTotal)
+CPUs=32 MemTotal=12536905728
+PS> minikube node resources
+k8s-lab-m03 Up 2 minutes
+k8s-lab-m02 Up 3 minutes
+k8s-lab Up 3 minutes
+PS> .wslconfig
+[wsl2]
+memory=12GB
+kubectl describe node capacity:
+NAME          CPU   MEM
+k8s-lab       32    12243072Ki
+k8s-lab-m02   32    12243072Ki
+k8s-lab-m03   32    12243072Ki
