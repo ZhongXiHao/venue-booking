@@ -1,0 +1,19 @@
+﻿# captured: 2026-12-10 14:36:36 +08:00
+PS> kubectl get pods,svc -n monitoring -o wide
+NAME                                                      READY   STATUS    RESTARTS   AGE     IP             NODE          NOMINATED NODE   READINESS GATES
+pod/kps-grafana-7657ccc98-klrlc                           3/3     Running   0          7m22s   10.244.1.6     k8s-lab-m02   <none>           <none>
+pod/kps-kube-prometheus-stack-operator-6699cd8b98-78n42   1/1     Running   0          7m22s   10.244.1.7     k8s-lab-m02   <none>           <none>
+pod/kps-kube-state-metrics-7cc7cdc648-njtn8               1/1     Running   0          7m22s   10.244.1.8     k8s-lab-m02   <none>           <none>
+pod/kps-prometheus-node-exporter-5zg6j                    1/1     Running   0          7m22s   192.168.58.3   k8s-lab-m02   <none>           <none>
+pod/kps-prometheus-node-exporter-lvsmm                    1/1     Running   0          7m22s   192.168.58.4   k8s-lab-m03   <none>           <none>
+pod/kps-prometheus-node-exporter-tkkv6                    1/1     Running   0          7m22s   192.168.58.2   k8s-lab       <none>           <none>
+pod/prometheus-kps-kube-prometheus-stack-prometheus-0     2/2     Running   0          6m55s   10.244.1.9     k8s-lab-m02   <none>           <none>
+
+NAME                                           TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)             AGE     SELECTOR
+service/kps-grafana                            ClusterIP   10.108.207.214   <none>        80/TCP              7m22s   app.kubernetes.io/instance=kps,app.kubernetes.io/name=grafana
+service/kps-kube-prometheus-stack-operator     ClusterIP   10.110.200.84    <none>        443/TCP             7m22s   app=kube-prometheus-stack-operator,release=kps
+service/kps-kube-prometheus-stack-prometheus   ClusterIP   10.104.166.84    <none>        9090/TCP,8080/TCP   7m22s   app.kubernetes.io/name=prometheus,operator.prometheus.io/name=kps-kube-prometheus-stack-prometheus
+service/kps-kube-state-metrics                 ClusterIP   10.96.7.18       <none>        8080/TCP            7m22s   app.kubernetes.io/instance=kps,app.kubernetes.io/name=kube-state-metrics
+service/kps-prometheus-node-exporter           ClusterIP   10.98.33.193     <none>        9100/TCP            7m22s   app.kubernetes.io/instance=kps,app.kubernetes.io/name=prometheus-node-exporter
+service/prometheus-operated                    ClusterIP   None             <none>        9090/TCP            6m55s   app.kubernetes.io/name=prometheus
+

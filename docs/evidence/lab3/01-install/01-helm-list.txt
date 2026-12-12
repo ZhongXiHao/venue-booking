@@ -1,0 +1,5 @@
+﻿# captured: 2026-12-10 14:35:42 +08:00
+PS> helm list -n monitoring
+NAME	NAMESPACE 	REVISION	UPDATED                              	STATUS  	CHART                       	APP VERSION
+kps 	monitoring	1       	2026-12-10 14:28:59.2358866 +0800 CST	deployed	kube-prometheus-stack-94.6.0	v0.95.2    
+

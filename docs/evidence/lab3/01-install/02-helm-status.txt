@@ -1,0 +1,11 @@
+﻿# captured: 2026-12-10 14:43:16 +08:00
+PS> helm status kps -n monitoring (head)
+NAME: kps
+LAST DEPLOYED: Thu Dec 10 14:28:59 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+RESOURCES:
+==> v1/Secret
+

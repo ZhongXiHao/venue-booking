@@ -1,0 +1,7 @@
+﻿# Lab2 功能回归 (via kubectl port-forward service/frontend 8088:80)
+# captured: 2026-12-10 14:19:15 +08:00
+GET  /api/venues                                   -> 200 SUCCESS
+POST /api/reservations (venueId=1, 10:00-11:00)    -> 201 SUCCESS (id=8, ACTIVE)
+POST /api/reservations (same slot again)           -> 409 RESERVATION_CONFLICT "该时段已被预约"
+POST /api/reservations/8/cancel                    -> 200 SUCCESS (status=CANCELLED)
+GET  /api/reservations?venueId=1&reservationDate=… -> 200 SUCCESS

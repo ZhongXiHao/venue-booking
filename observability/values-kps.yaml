@@ -1,0 +1,128 @@
+# kube-prometheus-stack values (Lab 3) —— 针对本地 minikube 三节点集群 (profile: k8s-lab) 调整
+#
+# 安装:
+#   helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+#   helm repo update
+#   helm install kps prometheus-community/kube-prometheus-stack -n monitoring --create-namespace -f observability/values-kps.yaml
+#
+# 约定:
+#   - Helm release 名固定为 kps（Prometheus 默认只发现带 `release: kps` 标签的 ServiceMonitor/PodMonitor/PrometheusRule）
+#   - 后端的 ServiceMonitor 必须带 `release: kps` 标签；这里保留默认选择规则，不做放宽
+#   - 开发/验证时使用的 Chart: kube-prometheus-stack 94.6.0 (App v0.95.2)
+
+# ---------------------------------------------------------------------------
+# Alertmanager：本实验不做告警（选做），关闭以节省内存
+# ---------------------------------------------------------------------------
+alertmanager:
+  enabled: false
+
+# ---------------------------------------------------------------------------
+# minikube 控制面组件的 metrics 端口默认绑定 127.0.0.1，Prometheus 从 Pod 网络无法抓取，
+# 对应 Target 会一直 DOWN，并触发无意义的 Down 类规则，因此关闭这四项抓取。
+# kubeApiServer / kubelet(cAdvisor) / kube-state-metrics / node-exporter 保持开启。
+# ---------------------------------------------------------------------------
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+# 与上面关闭的组件对应，不再渲染相关预置规则（避免规则引用不存在的指标）
+defaultRules:
+  rules:
+    etcd: false
+    kubeControllerManager: false
+    kubeSchedulerAlerting: false
+    kubeSchedulerRecording: false
+    kubeProxy: false
+
+# ---------------------------------------------------------------------------
+# Prometheus
+# ---------------------------------------------------------------------------
+prometheus:
+  prometheusSpec:
+    retention: 3d
+    scrapeInterval: 15s
+    evaluationInterval: 30s
+    # 保留默认行为：只选择带 release: kps 标签的 ServiceMonitor / PodMonitor / Rule
+    # （serviceMonitorSelectorNilUsesHelmValues 等保持 true，不要改成 false）
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        cpu: 1000m
+        memory: 1536Mi
+
+# ---------------------------------------------------------------------------
+# Grafana
+# ---------------------------------------------------------------------------
+grafana:
+  # 不在 values 中写管理员密码：chart 会生成随机密码保存到 Secret kps-grafana，
+  # 读取方式见 README（kubectl get secret ... | base64 解码），不要写进文档或截图。
+  defaultDashboardsEnabled: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 192Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  sidecar:
+    datasources:
+      # Alertmanager 已关闭，不再注册对应数据源
+      alertmanager:
+        enabled: false
+    # 带 grafana_dashboard=1 标签的 ConfigMap 会被自动加载为 Dashboard
+    dashboards:
+      enabled: true
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+
+# ---------------------------------------------------------------------------
+# 其他组件的小资源配额
+# ---------------------------------------------------------------------------
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+  prometheusConfigReloader:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 32Mi
+      limits:
+        cpu: 100m
+        memory: 64Mi
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 192Mi
+
+# node-exporter 以 DaemonSet 运行（hostNetwork，端口 9100）；
+# Lab 2 的 node-check DaemonSet 使用 busybox，不占用 9100，两者不冲突。
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      cpu: 100m
+      memory: 64Mi
