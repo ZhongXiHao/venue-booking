@@ -1,0 +1,20 @@
+# 让 Prometheus 抓取 API 指标。Operator 按 Service 的 Endpoints 展开，每个 API Pod 是一个独立的抓取目标。
+# 依赖：已安装 kube-prometheus-stack（提供 ServiceMonitor 这个 CRD），已部署 k8s/api。
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: api
+  namespace: venue-booking
+  labels:
+    app: api
+    # 必须等于 Helm 的 Release 名，否则 Prometheus 不会选中本资源
+    release: kps
+spec:
+  selector:
+    matchLabels:
+      app: api
+  endpoints:
+    - port: http   # Service 里的端口名，不是端口号
+      path: /api/actuator/prometheus
+      interval: 15s
+      scrapeTimeout: 10s

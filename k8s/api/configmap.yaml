@@ -19,7 +19,7 @@ data:
   # 手动触发报告时由 API 调用 Kubernetes API 创建 Job（本地开发不设置，默认是 noop）
   REPORT_LAUNCHER: k8s
   # 报告 Job 使用的镜像，和 deployment.yaml 里 API 的镜像保持一致
-  REPORT_JOB_IMAGE: venue-api:lab2
+  REPORT_JOB_IMAGE: venue-api:lab3
   # 报告 Job 引用的 ConfigMap（就是本文件）与数据库密码所在的 Secret
   REPORT_JOB_CONFIG_MAP: api-config
   REPORT_JOB_SECRET: database-credentials

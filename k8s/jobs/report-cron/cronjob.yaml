@@ -37,7 +37,7 @@ spec:
           automountServiceAccountToken: false
           containers:
             - name: report
-              image: venue-api:lab2
+              image: venue-api:lab3
               imagePullPolicy: IfNotPresent
               envFrom:
                 - configMapRef:

@@ -1,15 +1,31 @@
-# 场地预约系统（云原生软件技术 Lab 1 / Lab 2）
+# 场地预约系统（云原生软件技术 Lab 1 / Lab 2 / Lab 3）
 
 前端 + 后端 API + 关系数据库的场地预约系统。
 
 - **Lab 1**：用 Docker Compose 一键运行。
 - **Lab 2**：迁移到 Kubernetes，API 多副本运行，并新增由 Job / CronJob 生成的"场地利用率报告"。
 
-两种运行方式都保留，互不影响。
+- **Lab 3**：用 Prometheus 和 Grafana 观测 API 与 Kubernetes 工作负载。
 
-## 当前进度（Lab 2）
+Docker Compose 和 Kubernetes 两种运行方式都保留，互不影响。
 
-更新于 2026-11-16。实验报告截止 2026-11-23。
+## 当前进度
+
+### Lab 3
+
+更新于 2026-12-12。实验报告截止 2026-12-20。
+
+| 部分 | 内容 | 状态 |
+|---|---|---|
+| 监控组件 | `kube-prometheus-stack` 的 values 与安装验证 | ✅ 完成，已在两台电脑上装通 |
+| API 指标 | 指标端点、预约计数器、ServiceMonitor | ✅ 完成，2 个副本都被抓取 |
+| 负载脚本 | `scripts/load-test.sh` | ✅ 完成，已在集群内跑通 |
+| Dashboard | 6 类面板，导出 JSON 到 `observability/dashboards/` | ⬜ 未完成 |
+| 实验 A、B、C 与报告 | 等 Dashboard 完成后正式执行 | ⬜ 未完成 |
+
+验证记录见 [docs/evidence/lab3](docs/evidence/lab3/README.md)。
+
+### Lab 2
 
 | 部分 | 内容 | 状态 |
 |---|---|---|
@@ -19,9 +35,8 @@
 | 前端 | 报告列表与详情页、前端 Deployment / Service、Nginx 配置外部化 | ✅ 已合并 |
 | 节点检查 | `node-check` DaemonSet | ✅ 已合并 |
 | 验证：并发预约、手动 Job、CronJob | [docs/evidence](docs/evidence/README.md) 第 02–04 项 | ✅ 通过 |
-| 验证：API 多副本与自愈、数据库持久化 | [docs/evidence](docs/evidence/README.md) 第 01、05 项 | ⬜ 待执行 |
+| 验证：API 多副本与自愈、数据库持久化 | [docs/evidence](docs/evidence/README.md) 第 01、05 项 | ✅ 通过 |
 | 验证：前端页面与 DaemonSet | [docs/lab2-frontend-evidence.md](docs/lab2-frontend-evidence.md) | ⬜ 待验收 |
-| 实验报告 | — | ⬜ 未开始 |
 
 整套系统已在 3 节点 minikube 上完整部署并联通过一次（数据库、API、前端、DaemonSet、CronJob）。
 
@@ -58,6 +73,23 @@ DaemonSet node-check：每个节点一个 Pod，定期检查 frontend Service �
 - API 用 ServiceAccount `api`，只被授予"在本命名空间创建 Job"这一项权限。
 - 数据库密码只存在于 Secret `database-credentials`，不在镜像、ConfigMap 和仓库里。
 
+### 观测（Lab 3）
+
+监控组件在命名空间 `monitoring`，由 Helm release `kps` 管理。箭头表示指标数据的流向。
+
+```
+venue-booking                                monitoring
+
+api Pod ×2  /api/actuator/prometheus ──────▶ Prometheus ──▶ Grafana
+  （由 ServiceMonitor api 声明抓取）             ▲ ▲ ▲
+                                               │ │ │
+各节点 kubelet / cAdvisor：容器 CPU、内存 ───────┘ │ │
+kube-state-metrics：副本数、Job、CronJob 等状态 ────┘ │
+node-exporter：节点资源 ───────────────────────────┘
+```
+
+Prometheus 每 15 秒主动抓取一次，数据保留 3 天。
+
 ### Docker Compose（Lab 1）
 
 ```
@@ -89,19 +121,24 @@ venue-booking/
 │   ├── api/                  # api-config、API Deployment、Service
 │   ├── frontend/             # 前端 Deployment、Service（Nginx 配置生成为 ConfigMap）
 │   ├── node-check/           # 节点检查 DaemonSet
+│   ├── monitoring/           # ServiceMonitor：让 Prometheus 抓取 API 指标（Lab 3）
 │   └── jobs/
 │       ├── report-cron/      # 定时报告 CronJob（每天 02:00）
 │       └── report-cron-demo/ # 演示用：每分钟一次
+├── observability/
+│   └── values-kps.yaml       # kube-prometheus-stack 的 Helm values（Lab 3）
+├── scripts/load-test.sh      # 集群内负载脚本（Lab 3）
 └── docs/
     ├── contract.md               # Lab 1 接口契约
     ├── contract-lab2.md          # Lab 2 新增：报告接口与 Job / CronJob 约定
     ├── evidence/                 # Lab 2 验证记录与原始证据
+    │   └── lab3/                 # Lab 3 验证记录与原始证据
     ├── lab2-frontend-guide.md    # 前端实施与部署说明
     ├── lab2-frontend-evidence.md # 前端验收清单
     └── acceptance-log.md         # Lab 1 验收日志
 ```
 
-## 快速开始：Kubernetes（Lab 2）
+## 快速开始：Kubernetes（Lab 2 / Lab 3）
 
 下面的命令在**仓库根目录**、bash 环境里执行（Windows 用 WSL 或 Git Bash）。以 minikube 为例，其他集群只有"载入镜像"一步不同。
 
@@ -124,7 +161,7 @@ venue-booking/
 ### 1. 构建镜像并载入集群
 
 ```bash
-docker build -t venue-api:lab2 ./api
+docker build -t venue-api:lab3 ./api
 ```
 
 ```bash
@@ -132,7 +169,7 @@ docker build -t venue-frontend:lab2 ./frontend
 ```
 
 ```bash
-minikube image load venue-api:lab2
+minikube image load venue-api:lab3
 ```
 
 ```bash
@@ -232,14 +269,154 @@ kubectl -n venue-booking port-forward service/frontend 8088:80
 | 确认两个 API 副本都在处理请求 | 多刷新几次页面，看 `/api/...` 响应头里的 `X-Instance-Id` |
 | 看节点检查结果 | `kubectl -n venue-booking logs -l app=node-check --prefix=true --tail=5` |
 | 进数据库查询 | `kubectl -n venue-booking exec -it database-0 -- sh -c 'mysql --default-character-set=utf8mb4 -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"'` |
-| 改了后端代码后更新 | 重新 `docker build`、`minikube image load venue-api:lab2`，再 `kubectl -n venue-booking rollout restart deployment/api` |
+| 改了后端代码后更新 | 重新 `docker build`、`minikube image load venue-api:lab3`，再 `kubectl -n venue-booking rollout restart deployment/api` |
 | 全部清掉重来 | `kubectl delete namespace venue-booking`（数据库数据也会删除） |
 
 更细的验证步骤和已有的结果见 [docs/evidence/README.md](docs/evidence/README.md)；前端部分见 [docs/lab2-frontend-guide.md](docs/lab2-frontend-guide.md)。
 
-### 6. Kubernetes 下的常见问题
+### 6. 观测：Prometheus 与 Grafana（Lab 3）
 
-- **Pod 是 `ErrImageNeverPull` / `ImagePullBackOff`**：镜像没有载入集群。检查 `minikube image ls` 里有没有 `venue-api:lab2`、`venue-frontend:lab2`；多 profile 时确认 `-p` 指向了正确的集群。
+前提：第 1～4 步已完成。如果集群里运行的还是 Lab 2 的版本，先按 6.6 升级。minikube 使用自定义 profile 时，`minikube` 命令要加 `-p <profile 名>`。
+
+资源参考：3 节点集群加监控组件，空闲时共占约 3.7 GB 内存；Docker 可用内存 8 GB 时可以正常运行。
+
+#### 6.1 安装监控组件
+
+需要 [Helm](https://helm.sh/docs/intro/install/)，验证时用的是 v4.3.3。Helm 要装在能访问集群的环境里：minikube 在 WSL 里启动，Helm 也装在 WSL 里。
+
+```bash
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+```
+
+```bash
+helm repo update
+```
+
+```bash
+helm install kps prometheus-community/kube-prometheus-stack --version 94.6.0 \
+  -n monitoring --create-namespace -f observability/values-kps.yaml
+```
+
+release 名必须是 `kps`，它要和 ServiceMonitor 的 `release` 标签一致。为了节省资源，[values](observability/values-kps.yaml) 关闭了 Alertmanager，以及 minikube 中抓取不到的控制面组件。
+
+```bash
+kubectl -n monitoring get pods
+```
+
+3 节点集群应有 7 个 Pod，全部 Running。第一次拉镜像可能要几分钟。
+
+#### 6.2 让 Prometheus 抓取 API
+
+```bash
+kubectl apply -k k8s/monitoring
+```
+
+#### 6.3 访问
+
+两个端口转发各占一个终端：
+
+```bash
+kubectl -n monitoring port-forward svc/kps-kube-prometheus-stack-prometheus 9090:9090
+```
+
+```bash
+kubectl -n monitoring port-forward svc/kps-grafana 3000:80
+```
+
+- **Prometheus**：http://localhost:9090 。在 Status → Targets 中应看到 `serviceMonitor/venue-booking/api/0` 有 2 个目标，都是 UP。新建的 ServiceMonitor 约 1 分钟后生效。
+- **Grafana**：http://localhost:3000 ，用户名 `admin`，已配置好 Prometheus 数据源。密码从 Secret 读取，不要写进文档或截图：
+
+  ```bash
+  kubectl -n monitoring get secret kps-grafana -o jsonpath='{.data.admin-password}' | base64 -d; echo
+  ```
+
+Dashboard 的 JSON 和导入步骤在 Dashboard 完成后补充。
+
+#### 6.4 API 指标
+
+端点是 `/api/actuator/prometheus`，只供集群内抓取；前端 Nginx 对 `/api/actuator` 一律返回 404。
+
+| 指标 | 类型 | 主要标签 | 含义 |
+|---|---|---|---|
+| `http_server_requests_seconds_count` / `_sum` / `_bucket` | Histogram | `uri`、`method`、`status` | 请求数、总耗时、耗时分布 |
+| `venue_reservation_operations_total` | Counter | `result`：`created`、`conflict`、`cancelled` | 预约成功、时段冲突、取消的次数 |
+
+常用查询（抓取间隔 15 秒，2 分钟窗口内约有 8 个样本）：
+
+```promql
+# 每个 Pod 的请求速率
+sum by (pod) (rate(http_server_requests_seconds_count{namespace="venue-booking",uri!~"/actuator.*"}[2m]))
+
+# 各状态码的请求速率
+sum by (status) (rate(http_server_requests_seconds_count{namespace="venue-booking",uri!~"/actuator.*"}[2m]))
+
+# P95 响应时间（秒）
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="venue-booking",uri!~"/actuator.*"}[2m])))
+
+# 预约成功、冲突、取消的速率
+sum by (result) (rate(venue_reservation_operations_total[2m]))
+```
+
+- `uri` 是路由模板，**不带 `/api` 前缀**，例如 `/reservations`、`/reservations/{id}/cancel`。
+- 探针和 Prometheus 自己的请求也会计入，所以要加 `uri!~"/actuator.*"`。
+- HTTP 409 还包括重复取消和场地重名；只看时段冲突用 `result="conflict"`。
+- 报告任务跑完就退出，Prometheus 来不及抓取，成功与失败看 `kube_job_status_succeeded`、`kube_job_status_failed`。集群里没有 Job 时，这两个指标查不到数据。
+
+#### 6.5 负载脚本
+
+在集群内启动临时 Pod，混合读请求、成功预约、必然冲突的预约和取消。结束后输出起止时间、状态码合计和各 Pod 处理数，Pod 自动删除。
+
+```bash
+sh scripts/load-test.sh
+```
+
+- 默认 300 秒、高峰 4 个并发，可以用 `DURATION=420 WORKERS=6 sh scripts/load-test.sh` 调整。前后各 1/5 时间只有 1 个并发，用来对照负载变化。
+- 输出里的 `000` 表示连不上或超过 10 秒没有响应。
+- 预约日期固定在 2030 年 3 月，用完即取消，可以反复运行；已取消的记录会留在数据库里。
+- 节点拉不到 `curlimages/curl:8.11.1` 时，先在本机 `docker pull`，再 `minikube image load`。
+
+#### 6.6 从 Lab 2 升级已有集群
+
+API 镜像标签改成了 `venue-api:lab3`，Nginx 配置也有改动（前端镜像不用重建）。必须先载入镜像再部署：
+
+```bash
+docker build -t venue-api:lab3 ./api
+```
+
+```bash
+minikube image load venue-api:lab3
+```
+
+```bash
+kubectl apply -k k8s/api
+```
+
+```bash
+kubectl apply -k k8s/jobs/report-cron
+```
+
+```bash
+kubectl kustomize k8s/frontend --load-restrictor LoadRestrictionsNone | kubectl apply -f -
+```
+
+```bash
+kubectl -n venue-booking rollout status deployment/api --timeout=240s
+```
+
+#### 6.7 停止与卸载
+
+```bash
+minikube stop
+```
+
+停止集群会保留数据，下次 `minikube start` 即可恢复。只卸载监控组件用 `helm uninstall kps -n monitoring`，CRD 不会自动删除。
+
+### 7. Kubernetes 下的常见问题
+
+- **Pod 是 `ErrImageNeverPull` / `ImagePullBackOff`**：镜像没有载入集群。检查 `minikube image ls` 里有没有 `venue-api:lab3`、`venue-frontend:lab2`；多 profile 时确认 `-p` 指向了正确的集群。
+- **Targets 里没有 API**：先确认执行过 `kubectl apply -k k8s/monitoring`，再检查 ServiceMonitor 的 `release` 标签是否等于 `helm list -n monitoring` 里的 release 名。
+- **API 目标是 DOWN，提示 404**：集群里运行的还是 `venue-api:lab2`，按 6.6 升级。
+- **`no matches for kind "ServiceMonitor"`**：还没安装 kube-prometheus-stack，先做 6.1。
 - **`database-0` 一直是 `CreateContainerConfigError`**：Secret `database-credentials` 还没创建，按第 2 步创建后会自动恢复。
 - **前端 `CrashLoopBackOff`**：通常是 `api` Service 还不存在，Nginx 解析不了上游。先部署 `k8s/api`，再重启前端。
 - **API 一直不就绪**：就绪探针包含数据库检查。先看 `database-0` 是否就绪，再看 `kubectl -n venue-booking logs deployment/api`。
@@ -277,7 +454,8 @@ Lab 1 的接口详见 [docs/contract.md](docs/contract.md)，报告接口详见 
 | POST | /api/reports | 创建一次报告任务，返回 202（Lab 2） |
 | GET | /api/reports | 报告列表（分页，可按状态和触发方式筛选）（Lab 2） |
 | GET | /api/reports/{id} | 报告详情，成功后带各场地的统计结果（Lab 2） |
-| GET | /api/actuator/health/liveness、/readiness | 健康检查，供探针使用（Lab 2） |
+| GET | /api/actuator/health/liveness、/readiness | 健康检查，供探针使用，不经前端转发（Lab 2） |
+| GET | /api/actuator/prometheus | Prometheus 指标，只供集群内抓取，不经前端转发（Lab 3） |
 
 所有 `/api/` 响应都带 `X-Instance-Id` 响应头，值是处理该请求的 Pod 名。
 
@@ -476,11 +654,11 @@ docker volume ls             # 可见 venue-booking_db_data
 
 ## 小组分工
 
-| 成员 | Lab 1 | Lab 2 |
-|---|---|---|
-| 鍾錫豪 | 后端 API（实体、校验、冲突逻辑、错误处理）+ `api/Dockerfile` | 后端：健康检查与实例标识、报告接口与生成逻辑、由 API 创建 Job、CronJob；API Deployment / Service、RBAC 清单；并发、Job、CronJob 的验证 |
-| 费天睿 | 前端页面 + `frontend/Dockerfile` + `nginx.conf` | 前端：报告列表与详情页；前端 Deployment / Service、Nginx 配置外部化；`node-check` DaemonSet |
-| 關喬賢 | 数据库脚本、`compose.yaml`、`.env.example`、联调验收、实验报告整理 | 数据库与集群：MySQL StatefulSet、Service、PVC、初始化、ConfigMap / Secret；多副本与持久化的验证 |
+| 成员 | Lab 1 | Lab 2 | Lab 3 |
+|---|---|---|---|
+| 鍾錫豪 | 后端 API（实体、校验、冲突逻辑、错误处理）+ `api/Dockerfile` | 后端：健康检查与实例标识、报告接口与生成逻辑、由 API 创建 Job、CronJob；API Deployment / Service、RBAC 清单；并发、Job、CronJob 的验证 | API 指标与业务计数器、ServiceMonitor、负载脚本；实验 A、C |
+| 费天睿 | 前端页面 + `frontend/Dockerfile` + `nginx.conf` | 前端：报告列表与详情页；前端 Deployment / Service、Nginx 配置外部化；`node-check` DaemonSet | Grafana Dashboard、PromQL 整理与截图 |
+| 關喬賢 | 数据库脚本、`compose.yaml`、`.env.example`、联调验收、实验报告整理 | 数据库与集群：MySQL StatefulSet、Service、PVC、初始化、ConfigMap / Secret；多副本与持久化的验证 | 监控组件安装与验证；实验 B |
 
 ## 设计说明
 

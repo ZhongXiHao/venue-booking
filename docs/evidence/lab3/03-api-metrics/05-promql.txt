@@ -1,0 +1,45 @@
+# captured: 2026-12-12 21:24:21 +0800
+# 对应 04-load-test.txt 的那次负载（21:13:48～21:18:49），低负载取 21:14:40，高峰取 21:17:00，合计取 21:19:15
+
+time: 2026-12-12 21:19:15
+query: sum by (status)(http_server_requests_seconds_count{namespace="venue-booking",uri!~"/actuator.*"})
+   {'status': '200'} 2853
+   {'status': '409'} 407
+   {'status': '201'} 407
+
+time: 2026-12-12 21:19:15
+query: sum by (result)(venue_reservation_operations_total)
+   {'result': 'cancelled'} 407
+   {'result': 'conflict'} 407
+   {'result': 'created'} 407
+
+time: 2026-12-12 21:14:40
+query: sum(rate(http_server_requests_seconds_count{namespace="venue-booking",uri!~"/actuator.*"}[1m]))
+   {} 3.1715467380071343
+
+time: 2026-12-12 21:17:00
+query: sum(rate(http_server_requests_seconds_count{namespace="venue-booking",uri!~"/actuator.*"}[2m]))
+   {} 17.372997330258876
+
+time: 2026-12-12 21:17:00
+query: sum by (pod)(rate(http_server_requests_seconds_count{namespace="venue-booking",uri!~"/actuator.*"}[2m]))
+   {'pod': 'api-9468fb9df-lsf5v'} 8.362701209639013
+   {'pod': 'api-9468fb9df-2l4h5'} 9.010296120619863
+
+time: 2026-12-12 21:17:00
+query: sum by (method,uri,status)(rate(http_server_requests_seconds_count{namespace="venue-booking",uri!~"/actuator.*"}[2m]))
+   {'method': 'GET', 'status': '200', 'uri': '/reservations'} 7.705456389297558
+   {'method': 'GET', 'status': '200', 'uri': '/venues'} 3.8670167211181066
+   {'method': 'POST', 'status': '409', 'uri': '/reservations'} 1.9430333039971406
+   {'method': 'POST', 'status': '200', 'uri': '/reservations/{id}/cancel'} 1.923983054243514
+   {'method': 'POST', 'status': '201', 'uri': '/reservations'} 1.933507861602557
+
+time: 2026-12-12 21:17:00
+query: histogram_quantile(0.95, sum by (le)(rate(http_server_requests_seconds_bucket{namespace="venue-booking",uri!~"/actuator.*"}[2m])))
+   {} 0.027250260125091786
+
+time: 2026-12-12 21:17:00
+query: sum by (pod)(rate(container_cpu_usage_seconds_total{namespace="venue-booking",pod=~"api.*",container="api"}[2m]))
+   {'pod': 'api-9468fb9df-2l4h5'} 0.1320008991188635
+   {'pod': 'api-9468fb9df-lsf5v'} 0.12407698735274092
+

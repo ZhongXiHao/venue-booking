@@ -36,7 +36,7 @@ spec:
                     app: api
       containers:
         - name: api
-          image: venue-api:lab2
+          image: venue-api:lab3
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

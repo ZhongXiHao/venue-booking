@@ -1,0 +1,30 @@
+# captured: 2026-12-12 21:24:20 +0800
+$ kubectl get nodes
+NAME          STATUS   ROLES           AGE   VERSION
+k8s-lab       Ready    control-plane   33d   v1.37.0
+k8s-lab-m02   Ready    <none>          33d   v1.37.0
+k8s-lab-m03   Ready    <none>          33d   v1.37.0
+
+$ helm list -n monitoring
+NAME	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+kps 	monitoring	1       	2026-12-12 21:06:19.578945525 +0800 CST	deployed	kube-prometheus-stack-94.6.0	v0.95.2    
+
+$ kubectl get pods -n monitoring -o wide
+NAME                                                  READY   STATUS    RESTARTS   AGE   IP             NODE          NOMINATED NODE   READINESS GATES
+kps-grafana-5c47dc4d4c-64pgw                          3/3     Running   0          17m   10.244.1.8     k8s-lab-m02   <none>           <none>
+kps-kube-prometheus-stack-operator-6699cd8b98-24nlb   1/1     Running   0          17m   10.244.1.6     k8s-lab-m02   <none>           <none>
+kps-kube-state-metrics-7cc7cdc648-swccl               1/1     Running   0          17m   10.244.1.7     k8s-lab-m02   <none>           <none>
+kps-prometheus-node-exporter-8pf67                    1/1     Running   0          17m   192.168.58.4   k8s-lab-m03   <none>           <none>
+kps-prometheus-node-exporter-hsl9n                    1/1     Running   0          17m   192.168.58.3   k8s-lab-m02   <none>           <none>
+kps-prometheus-node-exporter-mrn2h                    1/1     Running   0          17m   192.168.58.2   k8s-lab       <none>           <none>
+prometheus-kps-kube-prometheus-stack-prometheus-0     2/2     Running   0          16m   10.244.2.5     k8s-lab-m03   <none>           <none>
+
+$ kubectl get pods -n venue-booking -l app=api -o wide
+NAME                  READY   STATUS    RESTARTS   AGE   IP            NODE          NOMINATED NODE   READINESS GATES
+api-9468fb9df-2l4h5   1/1     Running   0          12m   10.244.2.6    k8s-lab-m03   <none>           <none>
+api-9468fb9df-lsf5v   1/1     Running   0          11m   10.244.1.10   k8s-lab-m02   <none>           <none>
+
+$ kubectl get servicemonitor -n venue-booking --show-labels
+NAME   AGE   LABELS
+api    12m   app=api,release=kps
+
