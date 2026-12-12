@@ -89,9 +89,11 @@ venue-booking/
 │   ├── api/                  # api-config、API Deployment、Service
 │   ├── frontend/             # 前端 Deployment、Service（Nginx 配置生成为 ConfigMap）
 │   ├── node-check/           # 节点检查 DaemonSet
+│   ├── monitoring/           # ServiceMonitor：让 Prometheus 抓取 API 指标（Lab 3）
 │   └── jobs/
 │       ├── report-cron/      # 定时报告 CronJob（每天 02:00）
 │       └── report-cron-demo/ # 演示用：每分钟一次
+├── scripts/load-test.sh      # 集群内负载脚本（Lab 3）
 └── docs/
     ├── contract.md               # Lab 1 接口契约
     ├── contract-lab2.md          # Lab 2 新增：报告接口与 Job / CronJob 约定
@@ -124,7 +126,7 @@ venue-booking/
 ### 1. 构建镜像并载入集群
 
 ```bash
-docker build -t venue-api:lab2 ./api
+docker build -t venue-api:lab3 ./api
 ```
 
 ```bash
@@ -132,7 +134,7 @@ docker build -t venue-frontend:lab2 ./frontend
 ```
 
 ```bash
-minikube image load venue-api:lab2
+minikube image load venue-api:lab3
 ```
 
 ```bash
@@ -232,14 +234,54 @@ kubectl -n venue-booking port-forward service/frontend 8088:80
 | 确认两个 API 副本都在处理请求 | 多刷新几次页面，看 `/api/...` 响应头里的 `X-Instance-Id` |
 | 看节点检查结果 | `kubectl -n venue-booking logs -l app=node-check --prefix=true --tail=5` |
 | 进数据库查询 | `kubectl -n venue-booking exec -it database-0 -- sh -c 'mysql --default-character-set=utf8mb4 -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"'` |
-| 改了后端代码后更新 | 重新 `docker build`、`minikube image load venue-api:lab2`，再 `kubectl -n venue-booking rollout restart deployment/api` |
+| 改了后端代码后更新 | 重新 `docker build`、`minikube image load venue-api:lab3`，再 `kubectl -n venue-booking rollout restart deployment/api` |
 | 全部清掉重来 | `kubectl delete namespace venue-booking`（数据库数据也会删除） |
 
 更细的验证步骤和已有的结果见 [docs/evidence/README.md](docs/evidence/README.md)；前端部分见 [docs/lab2-frontend-guide.md](docs/lab2-frontend-guide.md)。
 
-### 6. Kubernetes 下的常见问题
+### 6. API 指标与负载（Lab 3）
 
-- **Pod 是 `ErrImageNeverPull` / `ImagePullBackOff`**：镜像没有载入集群。检查 `minikube image ls` 里有没有 `venue-api:lab2`、`venue-frontend:lab2`；多 profile 时确认 `-p` 指向了正确的集群。
+**指标端点**：`/api/actuator/prometheus`，只供集群内抓取；前端 Nginx 对 `/api/actuator` 一律返回 404。直接查看：
+
+```bash
+kubectl -n venue-booking port-forward deployment/api 8080:8080
+```
+
+```bash
+curl -s http://localhost:8080/api/actuator/prometheus | grep -E '^(http_server_requests|venue_)'
+```
+
+| 指标 | 类型 | 主要标签 | 含义 |
+|---|---|---|---|
+| `http_server_requests_seconds_count` / `_sum` / `_bucket` | Histogram | `uri`、`method`、`status` | 请求数、总耗时、耗时分布 |
+| `venue_reservation_operations_total` | Counter | `result`：`created`、`conflict`、`cancelled` | 预约成功、时段冲突、取消的次数 |
+
+- `uri` 是路由模板，**不带 `/api` 前缀**，例如 `/reservations`、`/reservations/{id}/cancel`。
+- 探针和 Prometheus 自己的请求也会计入，查业务请求时加 `uri!~"/actuator.*"`。
+- HTTP 409 还包括重复取消和场地重名；只看时段冲突用 `result="conflict"`。
+- 报告任务跑完就退出，Prometheus 来不及抓取，成功与失败次数看 kube-state-metrics 的 `kube_job_status_succeeded`、`kube_job_status_failed`。
+
+**接入 Prometheus**：先安装 kube-prometheus-stack。[ServiceMonitor](k8s/monitoring/servicemonitor.yaml) 的 `release` 标签必须等于 Helm 的 Release 名（现在写的是 `kps`）。
+
+```bash
+kubectl apply -k k8s/monitoring
+```
+
+Prometheus 的 Targets 页应出现 2 个 `venue-booking/api` 目标，都是 UP。
+
+**负载脚本**（Git Bash / WSL）：在集群内启动临时 Pod，混合读请求、成功预约、必然冲突的预约和取消，结束后输出起止时间、状态码合计和各 Pod 处理数。
+
+```bash
+sh scripts/load-test.sh
+```
+
+默认 300 秒、高峰 4 个并发，可以用 `DURATION=420 WORKERS=6 sh scripts/load-test.sh` 调整。前后各 1/5 时间只有 1 个并发，用来对照负载变化。节点拉不到 `curlimages/curl:8.11.1` 时，先在本机 `docker pull`，再 `minikube image load`。输出里的 `000` 表示连不上或超过 10 秒没有响应。
+
+**从 Lab 2 升级已有集群**：构建并载入 `venue-api:lab3`，重新部署 `k8s/api`、`k8s/jobs/report-cron` 和前端（Nginx 配置有改动，前端镜像不用重建），命令同第 1、3 步。
+
+### 7. Kubernetes 下的常见问题
+
+- **Pod 是 `ErrImageNeverPull` / `ImagePullBackOff`**：镜像没有载入集群。检查 `minikube image ls` 里有没有 `venue-api:lab3`、`venue-frontend:lab2`；多 profile 时确认 `-p` 指向了正确的集群。
 - **`database-0` 一直是 `CreateContainerConfigError`**：Secret `database-credentials` 还没创建，按第 2 步创建后会自动恢复。
 - **前端 `CrashLoopBackOff`**：通常是 `api` Service 还不存在，Nginx 解析不了上游。先部署 `k8s/api`，再重启前端。
 - **API 一直不就绪**：就绪探针包含数据库检查。先看 `database-0` 是否就绪，再看 `kubectl -n venue-booking logs deployment/api`。
@@ -277,7 +319,8 @@ Lab 1 的接口详见 [docs/contract.md](docs/contract.md)，报告接口详见 
 | POST | /api/reports | 创建一次报告任务，返回 202（Lab 2） |
 | GET | /api/reports | 报告列表（分页，可按状态和触发方式筛选）（Lab 2） |
 | GET | /api/reports/{id} | 报告详情，成功后带各场地的统计结果（Lab 2） |
-| GET | /api/actuator/health/liveness、/readiness | 健康检查，供探针使用（Lab 2） |
+| GET | /api/actuator/health/liveness、/readiness | 健康检查，供探针使用，不经前端转发（Lab 2） |
+| GET | /api/actuator/prometheus | Prometheus 指标，只供集群内抓取，不经前端转发（Lab 3） |
 
 所有 `/api/` 响应都带 `X-Instance-Id` 响应头，值是处理该请求的 Pod 名。
 
