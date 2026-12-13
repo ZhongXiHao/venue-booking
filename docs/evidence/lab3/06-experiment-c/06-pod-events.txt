@@ -1,0 +1,25 @@
+22h         Warning   Unhealthy              pod/api-7676b67db8-wqqh9         Readiness probe failed: Get "http://10.244.0.4:8080/api/actuator/health/readiness": dial tcp 10.244.0.4:8080: connect: connection refused
+33m         Normal    Pulled                 pod/api-9468fb9df-lsf5v          Container image "venue-api:lab3" already present on machine and can be accessed by the pod
+33m         Warning   BackOff                pod/api-9468fb9df-lsf5v          Back-off restarting failed container api in pod api-9468fb9df-lsf5v_venue-booking(59a1c2dd-0f31-49d1-bc2a-1168547433c1)
+33m         Warning   Failed                 pod/api-9468fb9df-lsf5v          Error: services have not yet been read at least once, cannot construct envvars
+33m         Normal    SandboxChanged         pod/api-9468fb9df-lsf5v          Pod sandbox changed, it will be killed and re-created.
+33m         Normal    Created                pod/api-9468fb9df-lsf5v          Container created
+33m         Normal    Started                pod/api-9468fb9df-lsf5v          Container started
+33m         Warning   Unhealthy              pod/api-9468fb9df-lsf5v          Startup probe failed: Get "http://10.244.1.6:8080/api/actuator/health/liveness": dial tcp 10.244.1.6:8080: connect: connection refused
+33m         Normal    Pulled                 pod/api-9468fb9df-2l4h5          Container image "venue-api:lab3" already present on machine and can be accessed by the pod
+33m         Warning   Failed                 pod/api-9468fb9df-2l4h5          Error: services have not yet been read at least once, cannot construct envvars
+33m         Normal    SandboxChanged         pod/api-9468fb9df-2l4h5          Pod sandbox changed, it will be killed and re-created.
+33m         Normal    Started                pod/api-9468fb9df-2l4h5          Container started
+33m         Normal    Created                pod/api-9468fb9df-2l4h5          Container created
+33m         Warning   Unhealthy              pod/api-9468fb9df-2l4h5          Startup probe failed: Get "http://10.244.2.3:8080/api/actuator/health/liveness": dial tcp 10.244.2.3:8080: connect: connection refused
+33m         Warning   Unhealthy              pod/api-9468fb9df-lsf5v          Readiness probe failed: Get "http://10.244.1.6:8080/api/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+32m         Warning   Unhealthy              pod/api-9468fb9df-2l4h5          Readiness probe failed: Get "http://10.244.2.3:8080/api/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m58s       Normal    Scheduled              pod/api-9468fb9df-2mr4k          Successfully assigned venue-booking/api-9468fb9df-2mr4k to k8s-lab
+3m59s       Normal    SuccessfulCreate       replicaset/api-9468fb9df         Created pod: api-9468fb9df-2mr4k
+3m59s       Normal    Killing                pod/api-9468fb9df-2l4h5          Stopping container api
+3m59s       Warning   Unhealthy              pod/api-9468fb9df-2l4h5          Readiness probe failed: HTTP probe failed with statuscode: 503
+3m58s       Normal    Started                pod/api-9468fb9df-2mr4k          Container started
+3m58s       Normal    Created                pod/api-9468fb9df-2mr4k          Container created
+3m58s       Normal    Pulled                 pod/api-9468fb9df-2mr4k          Container image "venue-api:lab3" already present on machine and can be accessed by the pod
+3m14s       Warning   Unhealthy              pod/api-9468fb9df-2mr4k          Startup probe failed: Get "http://10.244.0.4:8080/api/actuator/health/liveness": dial tcp 10.244.0.4:8080: connect: connection refused
+3m4s        Warning   Unhealthy              pod/api-9468fb9df-2mr4k          Readiness probe failed: Get "http://10.244.0.4:8080/api/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

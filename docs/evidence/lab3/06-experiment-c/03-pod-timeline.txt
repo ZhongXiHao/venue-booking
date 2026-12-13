@@ -1,0 +1,4 @@
+2026-12-13 19:45:52 api可用=2 数据库期望/就绪=1/1 Pod: api-9468fb9df-2l4h5=true api-9468fb9df-lsf5v=true 
+2026-12-13 19:47:58 api可用=1 数据库期望/就绪=1/1 Pod: api-9468fb9df-2l4h5=true2026-12-13T11:48:27Z api-9468fb9df-2mr4k=false api-9468fb9df-lsf5v=true 
+2026-12-13 19:47:59 api可用=1 数据库期望/就绪=1/1 Pod: api-9468fb9df-2mr4k=false api-9468fb9df-lsf5v=true 
+2026-12-13 19:48:59 api可用=2 数据库期望/就绪=1/1 Pod: api-9468fb9df-2mr4k=true api-9468fb9df-lsf5v=true 

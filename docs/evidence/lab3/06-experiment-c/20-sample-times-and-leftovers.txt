@@ -1,0 +1,15 @@
+# 2026-12-13 20:03 左右的终端输出整理。Prometheus 原始采样点中数值发生变化的时刻（北京时间）
+kube_deployment_status_replicas_available{namespace="venue-booking",deployment="api"}
+  C1  19:48:01.724 -> 1    19:49:01.718 -> 2
+  C2  19:55:46.690 -> 0    19:57:01.683 -> 2
+kube_statefulset_status_replicas_ready{namespace="venue-booking",statefulset="database"}
+  C2  19:55:16.692 -> 0    19:56:46.685 -> 1
+http_server_requests_seconds_count{namespace="venue-booking",status="500"}
+  C2  首次采集到 19:55:09.255（api-9468fb9df-lsf5v），两个 Pod 最终合计 22 次
+
+# C2 结束后仍为 ACTIVE 的 load-test 预约（取消请求在故障中失败），created_at 为 UTC。随后已清理
+id	reservation_date	start_time	created_at
+1755	2030-03-04	18:00:00	2026-12-13 11:55:01
+1756	2030-03-03	18:00:00	2026-12-13 11:55:01
+1757	2030-03-02	18:00:00	2026-12-13 11:55:01
+1758	2030-03-01	09:00:00	2026-12-13 11:55:01

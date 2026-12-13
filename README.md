@@ -20,8 +20,9 @@ Docker Compose 和 Kubernetes 两种运行方式都保留，互不影响。
 | 监控组件 | `kube-prometheus-stack` 的 values 与安装验证 | ✅ 完成，已在两台电脑上装通 |
 | API 指标 | 指标端点、预约计数器、ServiceMonitor | ✅ 完成，2 个副本都被抓取 |
 | 负载脚本 | `scripts/load-test.sh` | ✅ 完成，已在集群内跑通 |
-| Dashboard | [6 类、28 个面板及导入配置](observability/dashboards/) | 已完成离线检查，待集群验收 |
-| 实验 A、B、C 与报告 | 按第 6.9 节在本组集群正式执行 | ⬜ 未完成 |
+| Dashboard | [6 类、28 个面板及导入配置](observability/dashboards/) | ✅ 完成，已在集群验收，28 个面板都有数据 |
+| 实验 A、C | 正常负载；删除 API Pod、数据库不可用 | ✅ 完成，2026-12-13 |
+| 实验 B 与报告 | 实验 B 按第 6.9 节执行 | ⬜ 未完成 |
 
 验证记录见 [docs/evidence/lab3](docs/evidence/lab3/README.md)。
 

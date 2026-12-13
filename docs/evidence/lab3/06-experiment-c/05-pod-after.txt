@@ -1,0 +1,15 @@
+# 2026-12-13 19:51:55 +0800
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api        2/2     2            2           27d
+deployment.apps/frontend   1/1     1            1           26d
+
+NAME                        READY   AGE
+statefulset.apps/database   1/1     28d
+
+NAME                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+daemonset.apps/node-check   3         3         3       3            3           kubernetes.io/os=linux   26d
+
+NAME                  READY   STATUS    RESTARTS      AGE     IP           NODE          NOMINATED NODE   READINESS GATES
+api-9468fb9df-2mr4k   1/1     Running   0             3m58s   10.244.0.4   k8s-lab       <none>           <none>
+api-9468fb9df-lsf5v   1/1     Running   1 (34m ago)   22h     10.244.1.6   k8s-lab-m02   <none>           <none>
+database-0            1/1     Running   6 (34m ago)   28d     10.244.2.5   k8s-lab-m03   <none>           <none>
