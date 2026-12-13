@@ -32,3 +32,9 @@ npm run lint         # ESLint / oxlint
 ## Lab2 前端
 
 报告入口为 `/reports`。部署、镜像导入、节点检查和验收步骤见 [Lab2 前端指南](../docs/lab2-frontend-guide.md)，截图清单见 [验收记录](../docs/lab2-frontend-evidence.md)。
+
+## Lab 3 前端分工
+
+本组使用独立 Grafana Dashboard 展示监控数据。导入文件、指标说明、部署和核查工具在 [observability/dashboards](../observability/dashboards/README.md)，实验 A、B、C 的复现步骤在[根目录 README](../README.md) 第 6.9 节。
+
+业务前端仍通过同源 `/api/` 调用后端，手动 Job 从 `/reports` 触发。Nginx 对 `/api/actuator` 返回 404。Prometheus 直接抓取 API Pod，Grafana 登录信息无需写入 Vue 配置。
