@@ -8,7 +8,8 @@
 | `01-install/` | `kube-prometheus-stack` 安装结果与 values | 同上 | ✅ |
 | `02-verify/` | Prometheus Targets 截图、可用指标清单 | 同上 | ✅ |
 | `03-api-metrics/` | API 指标接入、抓取目标、负载预演，同时验证安装步骤可复现 | 后端同学的电脑，2026-12-12 | ✅ |
-| 实验 A、B、C | Dashboard 完成后正式执行 | 待定 | ⬜ |
+| [Dashboard 配置](../../../observability/dashboards/README.md) | 6 类、28 个面板及 45 条查询 | 离线检查 | 待目标集群验证 |
+| 实验 A、B、C | 参照根 README 第 6.9 节正式执行 | 本组集群 | ⬜ |
 
 [HANDOFF-monitoring-ready.md](HANDOFF-monitoring-ready.md) 是 2026-12-10 监控组件装好时的交接说明，当时 API 还没接入。API 的 ServiceMonitor 以 [k8s/monitoring/servicemonitor.yaml](../../../k8s/monitoring/servicemonitor.yaml) 为准。
 

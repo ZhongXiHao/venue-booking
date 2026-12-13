@@ -13,15 +13,15 @@ Docker Compose 和 Kubernetes 两种运行方式都保留，互不影响。
 
 ### Lab 3
 
-更新于 2026-12-12。实验报告截止 2026-12-20。
+更新于 2026-12-13。实验报告截止 2026-12-20。
 
 | 部分 | 内容 | 状态 |
 |---|---|---|
 | 监控组件 | `kube-prometheus-stack` 的 values 与安装验证 | ✅ 完成，已在两台电脑上装通 |
 | API 指标 | 指标端点、预约计数器、ServiceMonitor | ✅ 完成，2 个副本都被抓取 |
 | 负载脚本 | `scripts/load-test.sh` | ✅ 完成，已在集群内跑通 |
-| Dashboard | 6 类面板，导出 JSON 到 `observability/dashboards/` | ⬜ 未完成 |
-| 实验 A、B、C 与报告 | 等 Dashboard 完成后正式执行 | ⬜ 未完成 |
+| Dashboard | [6 类、28 个面板及导入配置](observability/dashboards/) | 已完成离线检查，待集群验收 |
+| 实验 A、B、C 与报告 | 按第 6.9 节在本组集群正式执行 | ⬜ 未完成 |
 
 验证记录见 [docs/evidence/lab3](docs/evidence/lab3/README.md)。
 
@@ -126,6 +126,7 @@ venue-booking/
 │       ├── report-cron/      # 定时报告 CronJob（每天 02:00）
 │       └── report-cron-demo/ # 演示用：每分钟一次
 ├── observability/
+│   ├── dashboards/           # 本组 JSON、PromQL 索引、ConfigMap 生成配置和校验脚本
 │   └── values-kps.yaml       # kube-prometheus-stack 的 Helm values（Lab 3）
 ├── scripts/load-test.sh      # 集群内负载脚本（Lab 3）
 └── docs/
@@ -330,7 +331,7 @@ kubectl -n monitoring port-forward svc/kps-grafana 3000:80
   kubectl -n monitoring get secret kps-grafana -o jsonpath='{.data.admin-password}' | base64 -d; echo
   ```
 
-Dashboard 的 JSON 和导入步骤在 Dashboard 完成后补充。
+本组 Dashboard 的导入、校验和实验步骤见下方第 6.8–6.9 节，或直接打开[面板指南](observability/dashboards/README.md)。
 
 #### 6.4 API 指标
 
@@ -360,7 +361,7 @@ sum by (result) (rate(venue_reservation_operations_total[2m]))
 - `uri` 是路由模板，**不带 `/api` 前缀**，例如 `/reservations`、`/reservations/{id}/cancel`。
 - 探针和 Prometheus 自己的请求也会计入，所以要加 `uri!~"/actuator.*"`。
 - HTTP 409 还包括重复取消和场地重名；只看时段冲突用 `result="conflict"`。
-- 报告任务跑完就退出，Prometheus 来不及抓取，成功与失败看 `kube_job_status_succeeded`、`kube_job_status_failed`。集群里没有 Job 时，这两个指标查不到数据。
+- 短任务可能在两次抓取之间退出。用 kube-state-metrics 的 `kube_job_complete` 和 `kube_job_failed` 核对 Job 终态，`kube_job_status_succeeded` 和 `kube_job_status_failed` 分别反映成功与失败的 Pod 数。Job 对象被清理后，相应序列可能消失。
 
 #### 6.5 负载脚本
 
@@ -410,6 +411,81 @@ minikube stop
 ```
 
 停止集群会保留数据，下次 `minikube start` 即可恢复。只卸载监控组件用 `helm uninstall kps -n monitoring`，CRD 不会自动删除。
+
+#### 6.8 导入本组 Dashboard
+
+仓库沿用 Lab 2 的 [k8s/](k8s/) 目录，对应任务书中的 `deploy/k8s/`。应用命名空间为 `venue-booking`，监控命名空间为 `monitoring`。本组仪表盘由 Grafana 提供，Vue 预约页面不需要配置 Grafana 密码或地址。
+
+完成第 6.1–6.3 节后，选择以下一种方法。
+
+- **通过 ConfigMap 加载**　执行下方命令。Grafana sidecar 读取带 `grafana_dashboard=1` 的 ConfigMap。修改 JSON 后重新应用即可更新同一份配置。
+- **手动导入**　在 Grafana 的 **Dashboards → New → Import** 上传 [venue-booking.json](observability/dashboards/venue-booking.json)。如果之前已用 ConfigMap 加载，请不要向同一实例重复导入相同 UID。
+
+```bash
+kubectl apply -k observability/dashboards
+kubectl -n monitoring get configmap venue-booking-lab3-dashboard --show-labels
+```
+
+打开 [场地预约系统监控](http://localhost:3000/d/venue-booking-lab3/venue-booking)，也可在 Grafana 搜索 `venue-booking`。选择本集群 Prometheus 和 `namespace=venue-booking`。默认上海时区、最近 15 分钟、15 秒刷新。其他 Grafana 实例可重新选择数据源。打开 Explore 运行以下查询，核实双副本环境下两个 API Pod 的抓取值都为 1。
+
+```promql
+max by (pod) (up{namespace="venue-booking",service="api",endpoint="http",pod=~"api-.+"})
+```
+
+[面板指南](observability/dashboards/README.md)列出 6 类 28 个面板；[PromQL 索引](observability/dashboards/PromQL.md)给出全部 45 条查询和时间窗口。Python 3.9+ 可执行下方校验。第一条只检查文件，第二条需要第 6.3 节的 Prometheus 端口转发。尚未有流量或任务时，相关面板允许暂时无数据。
+
+```bash
+python observability/dashboards/check_dashboard.py --offline
+python observability/dashboards/check_dashboard.py --minutes 15
+```
+
+#### 6.9 复现实验 A、B、C
+
+使用自己的实验集群。先确认上下文和初始状态。每次实验单独记下起止时间，统一用上海时间。实验结束后把 Grafana 改为绝对起止时间，保留前后各约 1–2 分钟。核对顶部数据源、命名空间和时间范围，查询条件可在面板编辑器查看。请勿展示密码、令牌或其他敏感信息。
+
+```bash
+kubectl config current-context
+kubectl get nodes
+kubectl -n venue-booking get deploy,sts,ds,po,job,cronjob -o wide
+TZ=Asia/Shanghai date '+%F %T %z'
+```
+
+**A · 负载变化**　先通过前端查看场地和预约，等待至少两次抓取。运行 `sh scripts/load-test.sh`，约 5 分钟。脚本使用集群内临时 Pod 访问 API Service。以脚本输出的起止时间为准，比较低负载、高峰和回落段。观察 1.5 的状态码、1.6 的双副本流量、1.8 和 2.1 的预约冲突、3.1 的 P95、4.1–4.2 的资源使用。速率的 1 分钟或 2 分钟滚动窗口会平滑转折点。
+
+**B · 工作负载**　按第 4 节转发前端端口，在 [报告页](http://localhost:8088/reports) 选择日期范围生成一次报告，记录 `report-<id>`。等待正常调度，或在当前使用每日计划的实验环境中临时启用下方每分钟计划。观察到 `report-cron-<数字>` 创建并结束后，恢复原每日计划。再次检查 `SCHEDULE` 为 `0 2 * * *`。如果原计划经过自定义，按原配置恢复。
+
+```bash
+kubectl apply -k k8s/jobs/report-cron-demo
+kubectl -n venue-booking get jobs -w
+# 看见定时 Job 结束后用 Ctrl+C 停止观察，再执行以下命令
+kubectl apply -k k8s/jobs/report-cron
+kubectl -n venue-booking get deploy,sts,ds,job,cronjob -o wide
+kubectl get nodes
+```
+
+对照 5.1–5.3 的副本数、6.2 的调度时间、6.7–6.8 的启动时间及 6.4–6.5 的终态和重试情况。6.6 以集群节点总数对照 `node-check` 的期望和就绪数。Pod 失败后可能重试成功，判断 Job 终态需看 Complete 或 Failed 条件。
+
+**C · 单个 API Pod 替换**　仅在本组实验集群、API 已有两个可用副本且未滚动更新时操作。一个终端重新运行负载脚本，另一个终端用 `kubectl -n venue-booking get pods -l app=api -w` 观察。记录基线后，在高峰期从列表中复制一个已有 API Pod 的准确名称，第三个终端执行以下 Bash 命令。仅删除选定的一个 Pod。Deployment 自动补建，保留另一副本。
+
+```bash
+kubectl -n venue-booking get deploy api
+kubectl -n venue-booking get pods -l app=api -o wide
+read -r -p "本组实验环境中要替换的单个 API Pod 名称： " pod
+if [[ "$pod" == api-* && "$(kubectl -n venue-booking get pod "$pod" -o jsonpath='{.metadata.labels.app}')" == api ]]; then
+  TZ=Asia/Shanghai date '+%F %T %z'
+  kubectl -n venue-booking delete pod "$pod" --wait=false
+fi
+kubectl -n venue-booking rollout status deployment/api --timeout=180s
+kubectl -n venue-booking get deploy api
+kubectl -n venue-booking get pods -l app=api -o wide
+kubectl -n venue-booking get events --sort-by=.metadata.creationTimestamp
+```
+
+按时间记录删除、首次观测变化、控制器创建替代 Pod、指标恢复四个时点。至少对照 1.6 与 5.1，并结合 2.1、5.4–5.6 判断错误、重启、就绪与抓取状态。15 秒抓取可能漏掉快速恢复，未看到低谷时按实际记录，不补造时间点。若新副本仍未就绪，检查事件与 `kubectl describe pod`，确认两个副本恢复、Targets 正常且业务可用后结束。
+
+#### 6.10 提交检查
+
+本仓库保留 Lab 2 源码、部署文件和历史验收记录。实验结束后再将小组实际报告放入 `docs/lab3-report.pdf`。最终验收后在正确的 Git 提交上执行 `git tag lab3` 并推送标签。若选择压缩包提交，按课程要求将组号填入 `venue-booking-lab3-group-<组号>.zip`。不要提交本地 `.env`、带真实密码的 Secret 或依赖目录。
 
 ### 7. Kubernetes 下的常见问题
 
