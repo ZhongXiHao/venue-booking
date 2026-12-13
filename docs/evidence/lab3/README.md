@@ -8,8 +8,10 @@
 | `01-install/` | `kube-prometheus-stack` 安装结果与 values | 同上 | ✅ |
 | `02-verify/` | Prometheus Targets 截图、可用指标清单 | 同上 | ✅ |
 | `03-api-metrics/` | API 指标接入、抓取目标、负载预演，同时验证安装步骤可复现 | 后端同学的电脑，2026-12-12 | ✅ |
-| [Dashboard 配置](../../../observability/dashboards/README.md) | 6 类、28 个面板及 45 条查询 | 离线检查 | 待目标集群验证 |
-| 实验 A、B、C | 参照根 README 第 6.9 节正式执行 | 本组集群 | ⬜ |
+| [Dashboard 配置](../../../observability/dashboards/README.md) | 6 类、28 个面板及 45 条查询 | 后端同学的电脑，2026-12-13 | ✅ 45 条查询无报错，28 个面板都有数据 |
+| `04-experiment-a/` | 实验 A：正常业务负载 | 后端同学的电脑，2026-12-13 | ✅ |
+| 实验 B | 工作负载观测，参照根 README 第 6.9 节，放入 `05-experiment-b/` | 待定 | ⬜ |
+| `06-experiment-c/` | 实验 C：C1 删除 API Pod，C2 数据库不可用 | 后端同学的电脑，2026-12-13 | ✅ |
 
 [HANDOFF-monitoring-ready.md](HANDOFF-monitoring-ready.md) 是 2026-12-10 监控组件装好时的交接说明，当时 API 还没接入。API 的 ServiceMonitor 以 [k8s/monitoring/servicemonitor.yaml](../../../k8s/monitoring/servicemonitor.yaml) 为准。
 
@@ -37,3 +39,37 @@
 Prometheus 中状态码 200 的合计是 2853，比脚本的 2849 多 4 次，因为它统计的是 Pod 启动以来的所有业务请求，包含负载之外的零星访问。
 
 这次是预演，用来确认链路可用。报告中的实验 A 以 Dashboard 完成后的正式执行为准。
+
+## 04 实验 A：正常业务负载
+
+环境与第 03 项相同，另导入了本组 Dashboard。负载时间为 2026-12-13 19:38:49～19:43:50（北京时间）。
+
+| 文件 | 内容 |
+|---|---|
+| `01-before.txt`、`03-after.txt` | 负载前后的工作负载状态 |
+| `02-load-test.txt` | 负载脚本输出 |
+| `04-promql.txt` | 请求速率、响应时间、CPU、内存等查询结果 |
+| `05-dashboard.png` | Dashboard 截图，19:37:30～19:46:00 |
+
+结果：201 和 409 各 410 次；两个 Pod 分别处理 1854 和 1836 个请求；高峰约 17.6 次/秒，P95 约 23 ms，没有 5xx。
+
+## 06 实验 C：故障观测
+
+| 文件 | 内容 |
+|---|---|
+| `01`～`08` | C1：删除一个 API Pod。含操作时间、每秒轮询的状态变化、事件、查询结果和截图 |
+| `11`～`19` | C2：数据库缩容到 0 后恢复。另含 API 日志节选 |
+| `20-sample-times-and-leftovers.txt` | Prometheus 首次采集到变化的时刻，以及故障遗留的预约 |
+
+| 项目 | C1 删除 API Pod | C2 数据库不可用 |
+|---|---|---|
+| 故障注入 | 19:47:57 | 19:55:01 |
+| API 最少可用副本 | 1 | 0 |
+| 恢复操作 | 无，Deployment 自动补足 | 19:56:31 人工改回 1 个副本 |
+| API 恢复 2 个可用副本 | 19:48:59 | 19:56:53 |
+| 客户端失败次数 | 0 | 147（500 有 7 次，超时或连接失败 140 次） |
+| Prometheus 记录的 500 | 0 | 22 次 |
+
+- C2 中两边的失败次数不同：客户端 10 秒超时后，API 可能稍后才记为 500；Pod 从 Service 摘除后，请求没有到达 API，服务端不会有记录。
+- 事件文件中 30 多分钟前的 `SandboxChanged`、`Unhealthy` 等记录来自实验前启动集群，与实验无关。
+- 实验结束后所有工作负载恢复正常，遗留的 4 条预约已清理。
