@@ -1,0 +1,2 @@
+# 2026-12-13 19:47:57 kubectl delete pod api-9468fb9df-2l4h5 --wait=false
+pod "api-9468fb9df-2l4h5" deleted from venue-booking namespace

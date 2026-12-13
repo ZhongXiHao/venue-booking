@@ -1,0 +1,4 @@
+# 2026-12-13 19:55:01 scale --replicas=0
+statefulset.apps/database scaled
+# 2026-12-13 19:56:31 scale --replicas=1
+statefulset.apps/database scaled

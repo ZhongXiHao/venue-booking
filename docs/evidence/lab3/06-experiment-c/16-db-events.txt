@@ -1,0 +1,30 @@
+42m         Normal    SandboxChanged         pod/database-0                   Pod sandbox changed, it will be killed and re-created.
+42m         Normal    Pulled                 pod/api-9468fb9df-2l4h5          Container image "venue-api:lab3" already present on machine and can be accessed by the pod
+42m         Warning   Failed                 pod/api-9468fb9df-2l4h5          Error: services have not yet been read at least once, cannot construct envvars
+42m         Normal    SandboxChanged         pod/api-9468fb9df-2l4h5          Pod sandbox changed, it will be killed and re-created.
+42m         Normal    Pulled                 pod/database-0                   Container image "mysql:8.0" already present on machine and can be accessed by the pod
+42m         Normal    Started                pod/api-9468fb9df-2l4h5          Container started
+42m         Normal    Created                pod/database-0                   Container created
+42m         Warning   Failed                 pod/database-0                   Error: services have not yet been read at least once, cannot construct envvars
+42m         Normal    Started                pod/database-0                   Container started
+42m         Normal    Created                pod/api-9468fb9df-2l4h5          Container created
+42m         Warning   Unhealthy              pod/api-9468fb9df-2l4h5          Startup probe failed: Get "http://10.244.2.3:8080/api/actuator/health/liveness": dial tcp 10.244.2.3:8080: connect: connection refused
+4m23s       Warning   Unhealthy              pod/api-9468fb9df-lsf5v          Readiness probe failed: Get "http://10.244.1.6:8080/api/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+42m         Warning   Unhealthy              pod/api-9468fb9df-2l4h5          Readiness probe failed: Get "http://10.244.2.3:8080/api/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+13m         Warning   Unhealthy              pod/api-9468fb9df-2l4h5          Readiness probe failed: HTTP probe failed with statuscode: 503
+13m         Normal    SuccessfulCreate       replicaset/api-9468fb9df         Created pod: api-9468fb9df-2mr4k
+13m         Normal    Scheduled              pod/api-9468fb9df-2mr4k          Successfully assigned venue-booking/api-9468fb9df-2mr4k to k8s-lab
+13m         Normal    Killing                pod/api-9468fb9df-2l4h5          Stopping container api
+13m         Normal    Pulled                 pod/api-9468fb9df-2mr4k          Container image "venue-api:lab3" already present on machine and can be accessed by the pod
+13m         Normal    Created                pod/api-9468fb9df-2mr4k          Container created
+13m         Normal    Started                pod/api-9468fb9df-2mr4k          Container started
+12m         Warning   Unhealthy              pod/api-9468fb9df-2mr4k          Startup probe failed: Get "http://10.244.0.4:8080/api/actuator/health/liveness": dial tcp 10.244.0.4:8080: connect: connection refused
+4m15s       Warning   Unhealthy              pod/api-9468fb9df-2mr4k          Readiness probe failed: Get "http://10.244.0.4:8080/api/actuator/health/readiness": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+5m59s       Normal    Killing                pod/database-0                   Stopping container mysql
+5m59s       Normal    SuccessfulDelete       statefulset/database             Delete Pod database-0 in StatefulSet database successful
+5m58s       Warning   Unhealthy              pod/database-0                   Readiness probe failed: mysqladmin: [Warning] Using a password on the command line interface can be insecure.
+4m28s       Normal    Scheduled              pod/database-0                   Successfully assigned venue-booking/database-0 to k8s-lab-m03
+4m29s       Normal    SuccessfulCreate       statefulset/database             Create Pod database-0 in StatefulSet database successful
+4m28s       Normal    Started                pod/database-0                   Container started
+4m28s       Normal    Created                pod/database-0                   Container created
+4m28s       Normal    Pulled                 pod/database-0                   Container image "mysql:8.0" already present on machine and can be accessed by the pod

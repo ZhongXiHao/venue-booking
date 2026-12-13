@@ -1,0 +1,18 @@
+## pod/api-9468fb9df-2mr4k
+2026-12-13T11:55:02.379Z  WARN 1 --- [api] [nio-8080-exec-5] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-1 - Connection com.mysql.cj.jdbc.ConnectionImpl@475c0f2a marked as broken because of SQLSTATE(08S01), Err
+2026-12-13T11:55:03.241Z ERROR 1 --- [api] [nio-8080-exec-5] c.f.c.a.e.GlobalExceptionHandler         : 未处理的异常
+2026-12-13T11:55:03.959Z  WARN 1 --- [api] [nio-8080-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@53549dae (No operations allowed after 
+2026-12-13T11:55:03.963Z  WARN 1 --- [api] [nio-8080-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@5f1852a5 (No operations allowed after 
+2026-12-13T11:55:03.964Z  WARN 1 --- [api] [nio-8080-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@5c1e3afb (No operations allowed after 
+2026-12-13T11:55:03.966Z  WARN 1 --- [api] [nio-8080-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@19dd5d0b (No operations allowed after 
+2026-12-13T11:55:03.968Z  WARN 1 --- [api] [nio-8080-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@259d3194 (No operations allowed after 
+2026-12-13T11:55:03.970Z  WARN 1 --- [api] [nio-8080-exec-4] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@388dd2f8 (No operations allowed after 
+## pod/api-9468fb9df-lsf5v
+2026-12-13T11:55:02.014Z  WARN 1 --- [api] [nio-8080-exec-2] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-1 - Connection com.mysql.cj.jdbc.ConnectionImpl@1a53137d marked as broken because of SQLSTATE(08S01), Err
+2026-12-13T11:55:02.026Z ERROR 1 --- [api] [nio-8080-exec-2] c.f.c.a.e.GlobalExceptionHandler         : 未处理的异常
+2026-12-13T11:55:02.115Z  WARN 1 --- [api] [nio-8080-exec-6] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-1 - Connection com.mysql.cj.jdbc.ConnectionImpl@3359bd1b marked as broken because of SQLSTATE(08S01), Err
+2026-12-13T11:55:02.514Z  WARN 1 --- [api] [nio-8080-exec-5] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-1 - Connection com.mysql.cj.jdbc.ConnectionImpl@27b8bc79 marked as broken because of SQLSTATE(08S01), Err
+2026-12-13T11:55:02.514Z  WARN 1 --- [api] [nio-8080-exec-8] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-1 - Connection com.mysql.cj.jdbc.ConnectionImpl@24ed3961 marked as broken because of SQLSTATE(08S01), Err
+2026-12-13T11:55:03.514Z  WARN 1 --- [api] [nio-8080-exec-4] com.zaxxer.hikari.pool.ProxyConnection   : HikariPool-1 - Connection com.mysql.cj.jdbc.ConnectionImpl@1be6d1fe marked as broken because of SQLSTATE(08S01), Err
+2026-12-13T11:55:03.727Z ERROR 1 --- [api] [nio-8080-exec-4] c.f.c.a.e.GlobalExceptionHandler         : 未处理的异常
+2026-12-13T11:55:03.815Z ERROR 1 --- [api] [nio-8080-exec-8] c.f.c.a.e.GlobalExceptionHandler         : 未处理的异常
