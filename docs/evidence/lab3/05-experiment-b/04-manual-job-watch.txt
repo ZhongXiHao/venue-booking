@@ -1,0 +1,6 @@
+﻿# job watch createTs=2026-12-14 17:04:10 +08:00 job=report-4
+17:04:21 report-4   Running   0/1   5s    5s    report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:04:25 report-4   Running   0/1   9s    9s    report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:04:28 report-4   Running   0/1   12s   12s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:04:31 report-4   Running   0/1   15s   15s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:04:34 report-4   Complete   1/1   17s   18s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9

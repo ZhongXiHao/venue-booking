@@ -1,0 +1,18 @@
+﻿createTs=2026-12-14 17:04:10 +08:00
+{
+    "code":  "SUCCESS",
+    "data":  {
+                 "id":  "4",
+                 "triggerType":  "MANUAL",
+                 "rangeStart":  "2026-12-01",
+                 "rangeEnd":  "2026-12-14",
+                 "status":  "PENDING",
+                 "jobName":  "report-4",
+                 "attempt":  0,
+                 "errorMessage":  null,
+                 "createdAt":  "2026-12-14T09:04:11Z",
+                 "startedAt":  null,
+                 "finishedAt":  null
+             },
+    "message":  "æ¥åä»»å¡å·²åå»º"
+}

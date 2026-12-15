@@ -1,0 +1,6 @@
+﻿restoreTs=2026-12-14 17:13:02 +08:00
+cronjob.batch/report-cron configured
+NAME          SCHEDULE    TIMEZONE        SUSPEND   ACTIVE   LAST SCHEDULE   AGE   CONTAINERS   IMAGES           SELECTOR
+report-cron   0 2 * * *   Asia/Shanghai   False     1        2s              24d   report       venue-api:lab3   <none>
+NAME          SCHEDULE    TIMEZONE        SUSPEND   ACTIVE   LAST SCHEDULE   AGE   CONTAINERS   IMAGES           SELECTOR
+report-cron   0 2 * * *   Asia/Shanghai   False     0        98m             24d   report       venue-api:lab3   <none>

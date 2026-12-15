@@ -1,0 +1,35 @@
+﻿NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                SELECTOR
+deployment.apps/api        2/2     2            2           24d   api          venue-api:lab2        app=api
+deployment.apps/frontend   1/1     1            1           24d   frontend     venue-frontend:lab2   app=frontend
+
+NAME                        READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/database   1/1     24d   mysql        mysql:8.0
+
+NAME                        DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE   CONTAINERS   IMAGES           SELECTOR
+daemonset.apps/node-check   3         3         3       3            3           kubernetes.io/os=linux   24d   node-check   busybox:1.37.0   app=node-check
+
+NAME                             READY   STATUS      RESTARTS      AGE     IP            NODE          NOMINATED NODE   READINESS GATES
+pod/api-7d87cc6995-7wqn4         1/1     Running     2 (31m ago)   24d     10.244.2.2    k8s-lab-m03   <none>           <none>
+pod/api-7d87cc6995-bgsdt         1/1     Running     3 (31m ago)   24d     10.244.1.3    k8s-lab-m02   <none>           <none>
+pod/database-0                   1/1     Running     2 (31m ago)   24d     10.244.2.4    k8s-lab-m03   <none>           <none>
+pod/frontend-86d55b7c7f-tsvbv    1/1     Running     4 (31m ago)   24d     10.244.1.5    k8s-lab-m02   <none>           <none>
+pod/node-check-58hbd             1/1     Running     2 (32m ago)   24d     10.244.0.2    k8s-lab       <none>           <none>
+pod/node-check-5vfkp             1/1     Running     2 (31m ago)   24d     10.244.2.3    k8s-lab-m03   <none>           <none>
+pod/node-check-kbbxv             1/1     Running     2 (31m ago)   24d     10.244.1.2    k8s-lab-m02   <none>           <none>
+pod/report-4-d88gs               0/1     Completed   0             8m47s   10.244.2.5    k8s-lab-m03   <none>           <none>
+pod/report-cron-29953991-hx9zp   0/1     Completed   0             71s     10.244.2.8    k8s-lab-m03   <none>           <none>
+pod/report-cron-29953992-7kqcj   0/1     Completed   0             39s     10.244.2.9    k8s-lab-m03   <none>           <none>
+pod/report-cron-29953993-5xmwv   1/1     Running     0             3s      10.244.2.10   k8s-lab-m03   <none>           <none>
+
+NAME                             STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES           SELECTOR
+job.batch/report-4               Complete   1/1           17s        8m47s   report       venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+job.batch/report-cron-29953991   Complete   1/1           31s        71s     report       venue-api:lab3   batch.kubernetes.io/controller-uid=015c75ed-b46e-47b1-b705-caa5aa291b66
+job.batch/report-cron-29953992   Complete   1/1           29s        39s     report       venue-api:lab3   batch.kubernetes.io/controller-uid=bde17024-fa58-4749-b1e3-269ee94a7557
+job.batch/report-cron-29953993   Running    0/1           3s         3s      report       venue-api:lab3   batch.kubernetes.io/controller-uid=442b5a45-66f5-4e19-b6cd-c39a517ae33e
+
+NAME                        SCHEDULE    TIMEZONE        SUSPEND   ACTIVE   LAST SCHEDULE   AGE   CONTAINERS   IMAGES           SELECTOR
+cronjob.batch/report-cron   0 2 * * *   Asia/Shanghai   False     1        3s              24d   report       venue-api:lab3   <none>
+NAME          STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                             CONTAINER-RUNTIME
+k8s-lab       Ready    control-plane   25d   v1.37.0   192.168.58.2   <none>        Debian GNU/Linux 12 (bookworm)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+k8s-lab-m02   Ready    <none>          25d   v1.37.0   192.168.58.3   <none>        Debian GNU/Linux 12 (bookworm)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+k8s-lab-m03   Ready    <none>          25d   v1.37.0   192.168.58.4   <none>        Debian GNU/Linux 12 (bookworm)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4

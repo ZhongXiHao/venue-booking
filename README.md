@@ -13,7 +13,7 @@ Docker Compose 和 Kubernetes 两种运行方式都保留，互不影响。
 
 ### Lab 3
 
-更新于 2026-12-13。实验报告截止 2026-12-20。
+更新于 2026-12-14。实验报告截止 2026-12-20。
 
 | 部分 | 内容 | 状态 |
 |---|---|---|
@@ -22,7 +22,8 @@ Docker Compose 和 Kubernetes 两种运行方式都保留，互不影响。
 | 负载脚本 | `scripts/load-test.sh` | ✅ 完成，已在集群内跑通 |
 | Dashboard | [6 类、28 个面板及导入配置](observability/dashboards/) | ✅ 完成，已在集群验收，28 个面板都有数据 |
 | 实验 A、C | 正常负载；删除 API Pod、数据库不可用 | ✅ 完成，2026-12-13 |
-| 实验 B 与报告 | 实验 B 按第 6.9 节执行 | ⬜ 未完成 |
+| 实验 B | 工作负载观测（副本、Job、CronJob、DaemonSet） | ✅ 完成，2026-12-14，见 `docs/evidence/lab3/05-experiment-b/` |
+| 报告 | `docs/lab3-report.pdf` | ✅ 统稿完成 |
 
 验证记录见 [docs/evidence/lab3](docs/evidence/lab3/README.md)。
 
