@@ -10,8 +10,8 @@
 | `03-api-metrics/` | API 指标接入、抓取目标、负载预演，同时验证安装步骤可复现 | 后端同学的电脑，2026-12-12 | ✅ |
 | [Dashboard 配置](../../../observability/dashboards/README.md) | 6 类、28 个面板及 45 条查询 | 后端同学的电脑，2026-12-13 | ✅ 45 条查询无报错，28 个面板都有数据 |
 | `04-experiment-a/` | 实验 A：正常业务负载 | 后端同学的电脑，2026-12-13 | ✅ |
-| 实验 B | 工作负载观测，参照根 README 第 6.9 节，放入 `05-experiment-b/` | 待定 | ⬜ |
-| `06-experiment-c/` | 实验 C：C1 删除 API Pod，C2 数据库不可用 | 后端同学的电脑，2026-12-13 | ✅ |
+| `05-experiment-b/` | 实验 B：工作负载观测（副本、手动 Job、CronJob、DaemonSet） | 集群同学的电脑，2026-12-14 | ✅ |
+| `06-experiment-c/` | 实验 C：C1 删除 API Pod，C2 数据库不可用；含 PVC 保留说明 | 后端同学的电脑，2026-12-13；集群同学复核 | ✅ |
 
 [HANDOFF-monitoring-ready.md](HANDOFF-monitoring-ready.md) 是 2026-12-10 监控组件装好时的交接说明，当时 API 还没接入。API 的 ServiceMonitor 以 [k8s/monitoring/servicemonitor.yaml](../../../k8s/monitoring/servicemonitor.yaml) 为准。
 
@@ -52,6 +52,17 @@ Prometheus 中状态码 200 的合计是 2853，比脚本的 2849 多 4 次，�
 | `05-dashboard.png` | Dashboard 截图，19:37:30～19:46:00 |
 
 结果：201 和 409 各 410 次；两个 Pod 分别处理 1854 和 1836 个请求；高峰约 17.6 次/秒，P95 约 23 ms，没有 5xx。
+
+## 05 实验 B：工作负载观测
+
+环境：集群同学的 `k8s-lab`（3 节点）。时间：2026-12-14。详见 [05-experiment-b/README.md](05-experiment-b/README.md)。
+
+| 观测项 | 结果 |
+|---|---|
+| API / database 副本 | PromQL 与 `kubectl get deploy,sts` 均为 2/2 与 1/1 |
+| 手动 Job | `POST /api/reports` 创建 `report-4`，约 17s Complete；`kube_job_status_succeeded=1` |
+| CronJob | 临时 `*/1 * * * *`，观察到 `report-cron-*` 成功；已恢复 `0 2 * * *` |
+| DaemonSet | `node-check` desired/ready=3，等于 `count(kube_node_info)` |
 
 ## 06 实验 C：故障观测
 

@@ -1,0 +1,41 @@
+﻿# baseline promql 2026-12-14T16:57:24.1019198+08:00
+
+## kube_deployment_spec_replicas{namespace="venue-booking",deployment="api"}
+status=success
+{"metric":{"__name__":"kube_deployment_spec_replicas","container":"kube-state-metrics","deployment":"api","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"kps-kube-state-metrics-7cc7cdc648-njtn8","service":"kps-kube-state-metrics"},"value":[1797238644.163,"2"]}
+
+## kube_deployment_status_replicas_available{namespace="venue-booking",deployment="api"}
+status=success
+{"metric":{"__name__":"kube_deployment_status_replicas_available","container":"kube-state-metrics","deployment":"api","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"kps-kube-state-metrics-7cc7cdc648-njtn8","service":"kps-kube-state-metrics"},"value":[1797238644.322,"2"]}
+
+## kube_statefulset_replicas{namespace="venue-booking",statefulset="database"}
+status=success
+{"metric":{"__name__":"kube_statefulset_replicas","container":"kube-state-metrics","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"kps-kube-state-metrics-7cc7cdc648-njtn8","service":"kps-kube-state-metrics","statefulset":"database"},"value":[1797238644.328,"1"]}
+
+## kube_statefulset_status_replicas_ready{namespace="venue-booking",statefulset="database"}
+status=success
+{"metric":{"__name__":"kube_statefulset_status_replicas_ready","container":"kube-state-metrics","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"kps-kube-state-metrics-7cc7cdc648-njtn8","service":"kps-kube-state-metrics","statefulset":"database"},"value":[1797238644.333,"1"]}
+
+## kube_daemonset_status_desired_number_scheduled{namespace="venue-booking",daemonset="node-check"}
+status=success
+{"metric":{"__name__":"kube_daemonset_status_desired_number_scheduled","container":"kube-state-metrics","daemonset":"node-check","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"kps-kube-state-metrics-7cc7cdc648-njtn8","service":"kps-kube-state-metrics"},"value":[1797238644.337,"3"]}
+
+## kube_daemonset_status_number_ready{namespace="venue-booking",daemonset="node-check"}
+status=success
+{"metric":{"__name__":"kube_daemonset_status_number_ready","container":"kube-state-metrics","daemonset":"node-check","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"kps-kube-state-metrics-7cc7cdc648-njtn8","service":"kps-kube-state-metrics"},"value":[1797238644.340,"3"]}
+
+## count(kube_node_info)
+status=success
+{"metric":{},"value":[1797238644.344,"3"]}
+
+## kube_cronjob_next_schedule_time{namespace="venue-booking",cronjob="report-cron"}
+status=success
+{"metric":{"__name__":"kube_cronjob_next_schedule_time","container":"kube-state-metrics","cronjob":"report-cron","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"kps-kube-state-metrics-7cc7cdc648-njtn8","service":"kps-kube-state-metrics"},"value":[1797238644.349,"1795111200"]}
+
+## kube_cronjob_status_active{namespace="venue-booking",cronjob="report-cron"}
+status=success
+{"metric":{"__name__":"kube_cronjob_status_active","container":"kube-state-metrics","cronjob":"report-cron","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"kps-kube-state-metrics-7cc7cdc648-njtn8","service":"kps-kube-state-metrics"},"value":[1797238644.353,"0"]}
+
+## kube_pod_container_status_restarts_total{namespace="venue-booking"}
+status=success
+[{"metric":{"__name__":"kube_pod_container_status_restarts_total","container":"node-check","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"node-check-58hbd","service":"kps-kube-state-metrics","uid":"69568b0d-a5b8-420a-9456-f81b0918310a"},"value":[1797238644.356,"2"]},{"metric":{"__name__":"kube_pod_container_status_restarts_total","container":"api","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"api-7d87cc6995-bgsdt","service":"kps-kube-state-metrics","uid":"c3aa142e-0938-4844-9e99-e4a58e885364"},"value":[1797238644.356,"3"]},{"metric":{"__name__":"kube_pod_container_status_restarts_total","container":"frontend","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"frontend-86d55b7c7f-tsvbv","service":"kps-kube-state-metrics","uid":"14637c8a-0cf4-4d48-ad84-97f2f849d6b7"},"value":[1797238644.356,"4"]},{"metric":{"__name__":"kube_pod_container_status_restarts_total","container":"api","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"api-7d87cc6995-7wqn4","service":"kps-kube-state-metrics","uid":"93eb3c03-20a1-4698-a266-e073acd2bd39"},"value":[1797238644.356,"2"]},{"metric":{"__name__":"kube_pod_container_status_restarts_total","container":"mysql","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"database-0","service":"kps-kube-state-metrics","uid":"967c4b42-7331-446f-a52f-4c39ce879771"},"value":[1797238644.356,"2"]},{"metric":{"__name__":"kube_pod_container_status_restarts_total","container":"node-check","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"node-check-5vfkp","service":"kps-kube-state-metrics","uid":"a84d6105-565f-4175-bc13-9ef7b8ab867f"},"value":[1797238644.356,"2"]},{"metric":{"__name__":"kube_pod_container_status_restarts_total","container":"node-check","endpoint":"http","instance":"10.244.1.7:8080","job":"kube-state-metrics","namespace":"venue-booking","pod":"node-check-kbbxv","service":"kps-kube-state-metrics","uid":"acf9b440-cf26-4041-8643-1bd1b48a4bb1"},"value":[1797238644.356,"2"]}]

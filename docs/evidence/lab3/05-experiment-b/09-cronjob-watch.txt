@@ -1,0 +1,93 @@
+﻿# cron watch start=2026-12-14 17:05:16 +08:00 before=
+17:05:21
+report-4   Complete   1/1   17s   65s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:05:27
+report-4   Complete   1/1   17s   71s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:05:32
+report-4   Complete   1/1   17s   76s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:05:37
+report-4   Complete   1/1   17s   82s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:05:43
+report-4   Complete   1/1   17s   87s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:05:48
+report-4   Complete   1/1   17s   92s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:05:53
+report-4   Complete   1/1   17s   97s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:05:59
+report-4   Complete   1/1   17s   103s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+17:06:04
+report-4               Complete   1/1   17s   108s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   4s    4s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:10
+report-4               Complete   1/1   17s   114s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   10s   10s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:15
+report-4               Complete   1/1   17s   119s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   15s   15s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:21
+report-4               Complete   1/1   17s   2m5s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   21s   21s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:26
+report-4               Complete   1/1   17s   2m11s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   27s   27s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:32
+report-4               Complete   1/1   17s   2m16s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   32s   32s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:38
+report-4               Complete   1/1   17s   2m22s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   38s   38s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:43
+report-4               Complete   1/1   17s   2m27s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   43s   43s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:49
+report-4               Complete   1/1   17s   2m33s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   49s   49s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:06:55
+report-4               Complete   1/1   17s   2m39s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   55s   55s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:00
+report-4               Complete   1/1   17s   2m44s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   60s   60s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:06
+report-4               Complete   1/1   17s   2m50s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   66s   66s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:11
+report-4               Complete   1/1   17s   2m56s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   72s   72s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:17
+report-4               Complete   1/1   17s   3m1s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   77s   77s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:23
+report-4               Complete   1/1   17s   3m7s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   83s   83s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:28
+report-4               Complete   1/1   17s   3m12s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   88s   88s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:34
+report-4               Complete   1/1   17s   3m18s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   94s   94s     report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:39
+report-4               Complete   1/1   17s    3m24s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   100s   100s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:45
+report-4               Complete   1/1   17s    3m29s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   105s   105s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:51
+report-4               Complete   1/1   17s    3m35s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   111s   111s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:07:56
+report-4               Complete   1/1   17s    3m41s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   117s   117s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:08:02
+report-4               Complete   1/1   17s    3m46s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   2m2s   2m2s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:08:08
+report-4               Complete   1/1   17s    3m52s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   2m8s   2m8s    report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:08:13
+report-4               Complete   1/1   17s     3m57s   report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   2m13s   2m13s   report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+17:08:19
+report-4               Complete   1/1   17s     4m3s    report   venue-api:lab2   batch.kubernetes.io/controller-uid=166a979a-d96c-4f60-abce-de9e72b56fc9
+report-cron-29953986   Running    0/1   2m19s   2m19s   report   venue-api:lab3   batch.kubernetes.io/controller-uid=72edbc1b-a591-4b50-93dc-05248210151b
+seen=job.batch/report-cron-29953986

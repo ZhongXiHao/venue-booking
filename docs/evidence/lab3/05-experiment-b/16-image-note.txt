@@ -1,0 +1,3 @@
+﻿# note: 本机 minikube 原先只有 venue-api:lab2。实验 B 启用 report-cron-demo 后 CronJob 镜像为 venue-api:lab3，
+# 首次调度出现 ImagePullBackOff。已在三个节点将 lab2 打上 lab3 标签后，report-cron-29953991 成功 Complete。
+# 手动 Job report-4 使用的是 Deployment 镜像 venue-api:lab2，已成功。
